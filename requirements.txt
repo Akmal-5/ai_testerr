@@ -1,0 +1,16 @@
+# Direct runtime dependencies only (B5). Exact versions are pinned in requirements.lock.
+fastapi>=0.136,<0.137
+uvicorn[standard]>=0.48,<0.49
+SQLAlchemy[asyncio]>=2.0.50,<2.1
+asyncpg>=0.31,<0.32
+asyncmy>=0.2.10,<0.3
+python-multipart>=0.0.20
+pypdf>=5.0
+alembic>=1.16,<2
+pydantic>=2.12,<3
+pydantic-settings>=2.11,<3
+email-validator>=2.3,<3
+PyJWT>=2.10,<3
+bcrypt>=5.0,<6
+httpx>=0.28,<0.29
+edge-tts>=7.2,<8

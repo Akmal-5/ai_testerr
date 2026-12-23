@@ -1,0 +1,14 @@
+venv
+__pycache__
+.env
+teste_hash.py
+teste.py
+__pycache__/
+*.pyc
+.venv/
+venv/
+.env
+.env.*
+!.env.example
+.pytest_cache/
+.ruff_cache/

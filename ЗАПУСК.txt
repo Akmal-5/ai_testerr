@@ -1,0 +1,26 @@
+ЗАПУСК (Windows, без Docker)
+
+1. Запусти MySQL (XAMPP/OpenServer) и создай базу:
+   CREATE DATABASE cloud_project CHARACTER SET utf8mb4;
+   ВАЖНО: база должна быть пустой/новой, проект создаёт таблицы users, levels и др.
+
+2. В .env замени EMAIL_SENDER_ADDRESS на email, подтверждённый в Brevo (Senders & IP -> Senders).
+
+3. В папке проекта (после обновления обязательно pip install заново):
+   .venv\Scripts\activate
+   pip install -r requirements.txt
+   alembic upgrade head
+   uvicorn app.main:create_app --factory --reload
+
+4. Проверка: http://localhost:8000/health  и  http://localhost:8000/docs
+5. Клиент: cd client && python -m http.server 5500  -> http://localhost:5500
+
+6. Голосовые сообщения работают сразу после pip install -r requirements.txt (пакет edge-tts):
+   распознавание речи использует тот же LLM_API_KEY (Groq), озвучке ключ не нужен, но нужен интернет.
+   Проверка: http://localhost:8000/api/v1/voice/config
+
+7. Android-приложение лежит рядом, в папке mobile (см. mobile/README.md).
+   Телефону нужен доступ к серверу: эмулятор -> http://10.0.2.2:8000,
+   телефон по USB -> adb reverse tcp:8000 tcp:8000 и http://localhost:8000.
+   Сервер для этого запускай так: uvicorn app.main:create_app --factory --host 0.0.0.0 --port 8000
+

@@ -1,0 +1,42 @@
+[project]
+name = "ai-interview-prep"
+version = "2.0.0"
+description = "Backend for AI technical interview preparation"
+requires-python = ">=3.12"
+dependencies = [
+    "fastapi>=0.136,<0.137",
+    "uvicorn[standard]>=0.48,<0.49",
+    "SQLAlchemy[asyncio]>=2.0.50,<2.1",
+    "asyncpg>=0.31,<0.32",
+    "asyncmy>=0.2.10,<0.3",
+    "python-multipart>=0.0.20",
+    "pypdf>=5.0",
+    "alembic>=1.16,<2",
+    "pydantic>=2.12,<3",
+    "pydantic-settings>=2.11,<3",
+    "email-validator>=2.3,<3",
+    "PyJWT>=2.10,<3",
+    "bcrypt>=5.0,<6",
+    "httpx>=0.28,<0.29",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=8.4,<9", "pytest-asyncio>=1.2,<2", "aiosqlite>=0.21,<1", "ruff>=0.14,<1"]
+
+[tool.pytest.ini_options]
+asyncio_mode = "auto"
+asyncio_default_fixture_loop_scope = "function"
+testpaths = ["tests"]
+filterwarnings = ["ignore::DeprecationWarning:passlib.*"]
+
+[tool.ruff]
+line-length = 120
+target-version = "py312"
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "N", "UP", "B", "ASYNC", "S", "RUF"]
+ignore = ["S101", "S105", "S106", "RUF001", "RUF002", "RUF003", "B008", "S311", "S608", "RUF012", "UP046"]
+
+[tool.ruff.lint.per-file-ignores]
+"tests/*" = ["S", "N802", "N806"]
+"migrations/*" = ["E501"]

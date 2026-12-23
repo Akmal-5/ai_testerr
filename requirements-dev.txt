@@ -1,0 +1,6 @@
+-r requirements.txt
+pytest>=8.4,<9
+pytest-asyncio>=1.2,<2
+aiosqlite>=0.21,<1
+ruff>=0.14,<1
+reportlab>=4.0
